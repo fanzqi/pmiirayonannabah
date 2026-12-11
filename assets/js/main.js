@@ -38,12 +38,20 @@
    * Hide mobile nav on same-page/hash links
    */
   document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
+    navmenu.addEventListener('click', (e) => {
+      const parentLi = navmenu.parentElement;
+      if (window.innerWidth < 1200 && parentLi && parentLi.classList.contains('dropdown')) {
+        e.preventDefault();
+        navmenu.classList.toggle('active');
+        if (navmenu.nextElementSibling) {
+          navmenu.nextElementSibling.classList.toggle('dropdown-active');
+        }
+        return;
+      }
       if (document.querySelector('.mobile-nav-active')) {
         mobileNavToogle();
       }
     });
-
   });
 
   /**

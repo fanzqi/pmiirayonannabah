@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>PMII Rayon An-Nabah Komisariat ITS Mandala</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Beranda | PMII Rayon An-Nabah Komisariat ITS Mandala</title>
+  <meta name="description" content="Website Resmi PMII Rayon An-Nabah Komisariat ITS Mandala Jember">
+  <meta name="keywords" content="PMII, Rayon An-Nabah, ITS Mandala, Kaderisasi, Literasi, Database Alumni">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.ico" rel="icon">
@@ -15,9 +15,7 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Raleway:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -26,626 +24,1327 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
+  <!-- Main & Modern CSS Files -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/modern-annabah.css" rel="stylesheet">
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body class="index-page">
 
+  <!-- Anti-Inspect Shield Overlay -->
+  <div id="inspect-shield-overlay">
+    <div class="p-4 rounded-4 border border-warning bg-dark bg-opacity-75" style="max-width:460px;">
+      <i class="bi bi-shield-lock-fill text-warning" style="font-size:3rem;"></i>
+      <h4 class="fw-bold mt-3 text-warning">Proteksi Halaman Aktif</h4>
+      <p class="small text-light opacity-75">Fitur inspeksi elemen, klik kanan, dan tampilan kode sumber dinonaktifkan untuk menjaga keamanan data anggota PMII Rayon An-Nabah.</p>
+      <button type="button" class="btn btn-warning rounded-pill px-4 fw-bold" onclick="closeInspectShield()">Kembali ke Halaman</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 99999;"></div>
+
+  <!-- Synchronized Header -->
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="#beranda" class="logo d-flex align-items-center me-auto">
-        <img src="assets/img/Untitled-1rrr.png" alt="">
-        <!-- <h1 class="sitename">PMII Rayon An-Nabah</h1> -->
+      <a href="javascript:void(0)" onclick="navigateTo('home', 'beranda', 'Beranda')" class="logo d-flex align-items-center me-auto">
+        <img src="assets/img/Untitled-1rrr.png" alt="Logo PMII Rayon An-Nabah">
       </a>
+
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="#beranda" class="active">Beranda</a></li>
-          <li><a href="#tentangkami">Tentang Kami</a></li>
-          <li><a href="#program">Pola Kaderisasi</a></li>
-          <li><a href="team.html">Struktur</a></li>
-          <li><a href="databasealumni.html">Database Alumni</a></li>
-          <li><a href="https://esensipena.blogspot.com/search/label/Berita?m=1?&max-results=6">Berita</a></li>
-          <li class="dropdown"><a href=""><span>Portal Literasi</span>
-              <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="javascript:void(0)" data-nav="home" class="active" onclick="navigateTo('home', 'beranda', 'Beranda')">Beranda</a></li>
+          <li><a href="javascript:void(0)" data-nav="home" data-scroll="tentangkami" onclick="navigateTo('home', 'tentangkami', 'Tentang Kami')">Tentang Kami</a></li>
+          <li><a href="javascript:void(0)" data-nav="home" data-scroll="program" onclick="navigateTo('home', 'program', 'Pola Kaderisasi')">Pola Kaderisasi</a></li>
+          <li><a href="javascript:void(0)" data-nav="struktur" onclick="navigateTo('struktur', null, 'Struktur')">Struktur</a></li>
+          <li><a href="javascript:void(0)" data-nav="alumni" onclick="navigateTo('alumni', null, 'Database Alumni')">Database Alumni</a></li>
+          <li><a href="javascript:void(0)" data-nav="home" data-scroll="berita" onclick="navigateTo('home', 'berita', 'Berita')">Berita</a></li>
+
+          <li class="dropdown">
+            <a href="javascript:void(0)" onclick="navigateTo('home', 'berita', 'Portal Literasi')">
+              <span>Portal Literasi</span> <i class="bi bi-chevron-down toggle-dropdown"></i>
+            </a>
             <ul>
-              <li><a href="https://esensipena.blogspot.com/search/label/Sastra%20dan%20Budaya?m=1?&max-results=6"><i
-                    class="bi bi-book"></i> Sastra Budaya</a></li>
-              <li><a href="https://esensipena.blogspot.com/search/label/Ekonomi?m=1?&max-results=6"><i
-                    class="bi bi-cash-coin"></i> Ekonomi</a></li>
-              <li><a href="https://esensipena.blogspot.com/search/label/Opini?m=1?&max-results=6"><i
-                    class="bi bi-chat-dots"></i> Opini</a></li>
-              <li><a href="https://esensipena.blogspot.com/search/label/Artikel?m=1?&max-results=6"><i
-                    class="bi bi-file-earmark-text"></i> Artikel</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('home', 'berita', 'Sastra Budaya'); filterBerita('Sastra Budaya');"><i class="bi bi-book"></i> Sastra Budaya</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('home', 'berita', 'Ekonomi'); filterBerita('Ekonomi');"><i class="bi bi-cash-coin"></i> Ekonomi</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('home', 'berita', 'Opini'); filterBerita('Opini');"><i class="bi bi-chat-dots"></i> Opini</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('home', 'berita', 'Artikel'); filterBerita('Artikel');"><i class="bi bi-file-earmark-text"></i> Artikel</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a href="https://esensipena.blogspot.com" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Kunjungi Esensi Pena</a></li>
             </ul>
           </li>
 
-          <li class="dropdown"><a href=""><span>File Dwonload</span>
-              <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li class="dropdown">
+            <a href="javascript:void(0)"><span>File Download</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="https://drive.google.com/drive/folders/17fSrUocpbnD6p0zu3wjEDidR3V2WiDwE?usp=sharing"><i
-                    class="bi bi-file-earmark-lock2"></i> Produk Hukum</a></li>
-              <li><a href="https://drive.google.com/drive/folders/1R3W5-n6w3170tU_AzjW87QAi523JFBiB"><i
-                    class="bi bi-music-note-list"></i> Lagu Organisasi</a></li>
-              <li><a href="https://drive.google.com/drive/folders/1hwevOKo2U7GXgE8bt_vczwrm3w3HuIsf?usp=sharing"><i
-                    class="bi bi-image"></i> Logo Organisasi</a></li>
+              <li><a href="https://drive.google.com/drive/folders/17fSrUocpbnD6p0zu3wjEDidR3V2WiDwE?usp=sharing" target="_blank" rel="noopener"><i class="bi bi-file-earmark-lock2"></i> Produk Hukum</a></li>
+              <li><a href="https://drive.google.com/drive/folders/1R3W5-n6w3170tU_AzjW87QAi523JFBiB" target="_blank" rel="noopener"><i class="bi bi-music-note-list"></i> Lagu Organisasi</a></li>
+              <li><a href="https://drive.google.com/drive/folders/1hwevOKo2U7GXgE8bt_vczwrm3w3HuIsf?usp=sharing" target="_blank" rel="noopener"><i class="bi bi-image"></i> Logo Organisasi</a></li>
             </ul>
           </li>
-          <li><a href="#footer">Contact</a></li>
+
+          <li><a href="javascript:void(0)" onclick="navigateTo('home', 'footer', 'Kontak')">Contact</a></li>
+          <li class="ms-xl-2 my-2 my-xl-0 px-3 px-xl-0">
+            <button type="button" id="navLoginBtn" class="btn-nav-login" onclick="handleNavLoginClick()">
+              <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+          </li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-
-      <!-- <a class="cta-btn" href="#about">Login</a> -->
 
     </div>
   </header>
 
   <main class="main">
 
-    <!-- Hero Section -->
-    <section id="beranda" class="hero section dark-background">
+    <!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+    <div class="spa-view active-view" data-view="home">
 
-      <img src="assets/img/walpaper.jpg" alt="" data-aos="fade-in">
+      <!-- Hero Section -->
+      <section id="beranda" class="hero section dark-background">
+        <img src="assets/img/walpaper.jpg" alt="PMII Rayon An-Nabah" data-aos="fade-in">
 
-      <div class="container d-flex flex-column align-items-center">
-        <h2 data-aos="fade-up" data-aos-delay="100" style="text-align: center;"> PERGERAKAN MAHASISWA<br>ISLAM INDONESIA
-        </h2>
-        <h1 data-aos="fade-up" data-aos-delay="100" style="text-align: center;">RAYON AN-NABAH <br>KOMISARIAT ITS MANDALA</h1>
-        <div class="d-flex flex-column align-items-center mt-4" data-aos="fade-up" data-aos-delay="200">
-          <a href="#tentangkami" class="btn btn-warning btn-lg px-5 py-3 rounded-pill shadow fw-bold mb-3" style="color:#003366; font-size:1.2rem;">
-            Kenali Kami Lebih Dekat <i class="bi bi-arrow-down-circle ms-2"></i>
-          </a>
-          <p class="mt-4 text-white text-center" style="max-width: 600px; font-size:1.1rem;">
-            Bersama PMII Rayon An-Nabah, mari bergerak, berpikir, dan berkarya untuk Indonesia yang lebih baik. <br>
-            <span style="color:#FFD700;">#BergerakBersama #RayonAnNabah</span>
-          </p>
+        <div class="container d-flex flex-column align-items-center text-center">
+          <div class="hero-badge" data-aos="fade-down">
+            <i class="bi bi-stars"></i> PORTAL RESMI ORGANISASI
+          </div>
+          <h2 data-aos="fade-up" data-aos-delay="100" data-cms="hero_subtitle">
+            PERGERAKAN MAHASISWA ISLAM INDONESIA
+          </h2>
+          <h1 data-aos="fade-up" data-aos-delay="150" data-cms="hero_title">
+            RAYON AN-NABAH KOMISARIAT ITS MANDALA
+          </h1>
+          <div class="d-flex flex-column align-items-center mt-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="javascript:void(0)" onclick="navigateTo('home', 'tentangkami', 'Tentang Kami')" class="btn btn-hero-primary btn-lg">
+                <span data-cms="hero_btn">Kenali Kami Lebih Dekat</span> <i class="bi bi-arrow-down-circle ms-2"></i>
+              </a>
+              <a href="javascript:void(0)" onclick="navigateTo('alumni', null, 'Database Alumni')" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold">
+                <i class="bi bi-people-fill me-2"></i>Database Alumni
+              </a>
+            </div>
+            <p class="mt-4 text-white text-center" style="max-width: 650px; font-size:1.08rem;">
+              <span data-cms="hero_desc">Bersama PMII Rayon An-Nabah, mari bergerak, berpikir, dan berkarya untuk Indonesia yang lebih baik.</span><br>
+              <span class="fw-bold" style="color:#FFD700;" data-cms="hero_tag">#BergerakBersama #RayonAnNabah</span>
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <!-- About Section -->
-    <section id="tentangkami" class="about section">
-      <div class="container">
-        <!-- Section Title -->
-        <div class="text-center mb-5">
-          <div class="container section-title" data-aos="fade-up">
-            <h2 style="color: #FFD700;">Tentang</h2>
-            <p style="color:rgb(0, 0, 0);">Tentang Kami</p>
-          </div><!-- End Section Title -->
-          <!-- Judul dan Deskripsi -->
-          <h1 style="color: #FFD700;"></h1>
-          <p>Tujuan PMII <br>"Terbentuknya pribadi muslim Indonesia yang bertakwa kepada Allah SWT, berbudi luhur,
-            berilmu,
-            cakap,<br>
-            dan bertanggung jawab dalam mengamalkan ilmunya serta komitmen memperjuangkan cita-cita kemerdekaan
-            Indonesia."
-          </p>
-        </div>
-
-        <!-- Sejarah dan Visi Misi -->
-        <div class="row g-4 mb-5">
-          <div class="col-12">
-            <div class="p-4 rounded-4 shadow-sm" style="background-color: #cce4ff; border: 2px solid #003366">
-              <h2 class="fw-bold" style="text-align: center;" style="color: #FFD700;">Sejarah</h2>
-              <p style="text-align: justify;">
-                Pergerakan Mahasiswa Islam Indonesia (PMII) adalah organisasi kemahasiswaan yang didirikan pada tanggal
-                21 Syawal 1379 H atau bertepatan dengan 17 April 1960 M di Surabaya. Organisasi ini dibentuk oleh para
-                aktivis mahasiswa Nahdlatul Ulama (NU) dari berbagai daerah yang melihat pentingnya membangun wadah
-                perjuangan bagi mahasiswa untuk mengembangkan diri secara keilmuan, spiritual, dan sosial, dalam bingkai
-                Ahlussunnah Wal Jamaah (Aswaja).
-                <br>
-                PMII hadir tidak hanya sebagai organisasi kemahasiswaan biasa, tetapi juga sebagai medium pengkaderan
-                yang menekankan pentingnya keseimbangan antara ilmu pengetahuan, nilai keislaman, dan komitmen
-                kebangsaan. Melalui proses kaderisasi yang terstruktur, PMII bertujuan mencetak kader-kader yang mampu
-                menjawab tantangan zaman, memiliki kepekaan sosial, serta berperan aktif dalam memperjuangkan
-                nilai-nilai kejujuran, kebenaran, keadilan, dan juga kemanusiaan dalam ranah sosialnya.
-                <br>
-                Di Kabupaten Jember, PMII hadir di berbagai kampus sebagai bagian dari gerakan kultural dan intelektual
-                mahasiswa, termasuk di lingkungan Institut Teknologi dan Sains Mandala (ITS Mandala). PMII Komisariat
-                ITS Mandala berdiri sebagai respons atas kebutuhan mahasiswa untuk memiliki ruang transformasi nilai dan
-                gerakan yang progresif, serta menjadi tempat konsolidasi ide dan pengembangan kapasitas kepemimpinan
-                mahasiswa.
-                <br>
-                Sejak berdirinya, PMII ITS Mandala telah mengalami berbagai dinamika yang memperkaya khazanah gerakan
-                dan menjadi cerminan kematangan intelektual organisasi. Dalam perjalanannya, komisariat ini berhasil
-                melahirkan dua rayon sebagai bentuk pemekaran struktural dalam rangka memperkuat kaderisasi yang lebih
-                terarah dan sesuai dengan kebutuhan program studi di kampus.
-                <br>
-                Salah satunya adalah Rayon An-Nabah, yang menjadi ruang pengkaderan bagi mahasiswa dari jurusan S1
-                Manajemen dan D3 Keuangan dan Perbankan. Rayon ini dirancang sebagai respons terhadap kebutuhan
-                pendekatan pembinaan yang lebih kontekstual, mengingat karakteristik keilmuan dan latar belakang
-                mahasiswa yang berbeda. Rayon An-Nabah menjadi wahana penguatan ideologis dan intelektual bagi kader di
-                program studi tersebut, sekaligus menjadi ruang pengembangan nilai-nilai keaswajaan yang adaptif
-                terhadap realitas sosial-ekonomi kontemporer.
-                <br>
-                Eksistensi PMII ITS Mandala dan unit-unit di bawahnya merupakan manifestasi nyata dari komitmen untuk
-                terus menghadirkan gerakan mahasiswa Islam yang berpijak pada tradisi, namun bergerak progresif menjawab
-                tantangan zaman. Dalam konteks ini, PMII ITS Mandala tidak hanya menjadi rumah ideologis, tetapi juga
-                laboratorium kaderisasi dan kepemimpinan yang terus mencetak generasi intelektual muslim yang
-                berkualitas, militan, dan berdaya saing global.
+      <!-- About Section -->
+      <section id="tentangkami" class="about section">
+        <div class="container">
+          <div class="text-center mb-5">
+            <div class="container section-title" data-aos="fade-up">
+              <h2>Tentang</h2>
+              <p>Tentang Kami</p>
+            </div>
+            <div class="mx-auto p-4 rounded-4 bg-white shadow-sm border" style="max-width: 860px;">
+              <span class="badge rounded-pill mb-2 px-3 py-2" style="background:#003366; color:#FFD700;">Tujuan PMII</span>
+              <p class="mb-0 fs-6 fst-italic text-dark" data-cms="tujuan_pmii">
+                "Terbentuknya pribadi muslim Indonesia yang bertakwa kepada Allah SWT, berbudi luhur, berilmu, cakap, dan bertanggung jawab dalam mengamalkan ilmunya serta komitmen memperjuangkan cita-cita kemerdekaan Indonesia."
               </p>
             </div>
           </div>
 
-          <div class="col-12">
-            <div class="p-4 rounded-4 shadow-sm" style="background-color: #cce4ff; border: 2px solid #003366">
-              <h5 class="fw-bold" style="text-align: center;" style="color: #FFD700;">Visi & Misi</h5>
-              <p><strong>Visi</strong><br>
-                Upgrading Kualitas Anggota An-Nabah Agar Mampu Bersaing Secara Holistik</p>
-              <p><strong>Misi</strong></p>
-              <ul>
-                <li>Pengoptimalan Anggota PMII Rayon An-Nabah yang Berdaya</li>
-                <li>Pembangun Iklim Gerakan Berbasis Kajian, Wacana dan Aksi</li>
-              </ul>
+          <div class="row g-4 mb-4">
+            <div class="col-12" data-aos="fade-up">
+              <div class="modern-info-card">
+                <div class="text-center">
+                  <span class="card-badge-title"><i class="bi bi-clock-history"></i> Sejarah</span>
+                </div>
+                <div data-cms="sejarah" class="text-dark" style="line-height: 1.85;"></div>
+              </div>
+            </div>
+
+            <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+              <div class="modern-info-card">
+                <div class="text-center">
+                  <span class="card-badge-title"><i class="bi bi-bullseye"></i> Visi &amp; Misi</span>
+                </div>
+                <div class="row g-4 align-items-start">
+                  <div class="col-md-5">
+                    <div class="p-3 rounded-3 bg-white border h-100">
+                      <h5 class="fw-bold text-primary-emphasis"><i class="bi bi-eye-fill text-warning me-2"></i>Visi</h5>
+                      <p class="mb-0 fw-semibold" data-cms="visi">Upgrading Kualitas Anggota An-Nabah Agar Mampu Bersaing Secara Holistik</p>
+                    </div>
+                  </div>
+                  <div class="col-md-7">
+                    <div class="p-3 rounded-3 bg-white border h-100">
+                      <h5 class="fw-bold text-primary-emphasis"><i class="bi bi-rocket-takeoff-fill text-warning me-2"></i>Misi</h5>
+                      <ul id="public-misi-list" class="mb-0 ps-3">
+                        <li class="mb-2">Pengoptimalan Anggota PMII Rayon An-Nabah yang Berdaya</li>
+                        <li>Pembangun Iklim Gerakan Berbasis Kajian, Wacana dan Aksi</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section light-background">
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-
-          <div class="col-lg-4 col-md-6">
-            <div
-              class="stats-item d-flex flex-column align-items-center text-center w-100 h-100 p-4 rounded-4 shadow-sm border">
-              <i class="bi bi-moon-stars color-blue mb-3" style="font-size: 2rem;"></i>
-              <h5 class="fw-bold">Tri Moto</h5>
-              <p class="mb-0">Dzikir, Pikir dan Amal Saleh</p>
+      <!-- Stats / Nilai Dasar Section -->
+      <section id="stats" class="stats section light-background">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+              <div class="stats-item d-flex flex-column align-items-center text-center w-100 h-100 p-4">
+                <div class="stats-icon-circle"><i class="bi bi-moon-stars"></i></div>
+                <h5 class="fw-bold text-dark" data-cms="tri_moto_title">Tri Moto</h5>
+                <p class="mb-0 text-secondary" data-cms="tri_moto_desc">Dzikir, Pikir dan Amal Saleh</p>
+              </div>
             </div>
-          </div><!-- End Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div
-              class="stats-item d-flex flex-column align-items-center text-center w-100 h-100 p-4 rounded-4 shadow-sm border">
-              <i class="bi bi-lightbulb color-orange mb-3" style="font-size: 2rem;"></i>
-              <h5 class="fw-bold">Tri Khidmat</h5>
-              <p class="mb-0">Taqwa, Intelektual, Profesional</p>
+            <div class="col-lg-4 col-md-6">
+              <div class="stats-item d-flex flex-column align-items-center text-center w-100 h-100 p-4">
+                <div class="stats-icon-circle"><i class="bi bi-lightbulb"></i></div>
+                <h5 class="fw-bold text-dark" data-cms="tri_khidmat_title">Tri Khidmat</h5>
+                <p class="mb-0 text-secondary" data-cms="tri_khidmat_desc">Taqwa, Intelektual, Profesional</p>
+              </div>
             </div>
-          </div><!-- End Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div
-              class="stats-item d-flex flex-column align-items-center text-center w-100 h-100 p-4 rounded-4 shadow-sm border">
-              <i class="bi bi-star-fill color-yellow mb-3" style="font-size: 2rem;"></i>
-              <h5 class="fw-bold">Tri Komitmen</h5>
-              <p class="mb-0">Kebenaran, Kejujuran, Keadilan</p>
+            <div class="col-lg-4 col-md-6">
+              <div class="stats-item d-flex flex-column align-items-center text-center w-100 h-100 p-4">
+                <div class="stats-icon-circle"><i class="bi bi-star-fill"></i></div>
+                <h5 class="fw-bold text-dark" data-cms="tri_komitmen_title">Tri Komitmen</h5>
+                <p class="mb-0 text-secondary" data-cms="tri_komitmen_desc">Kebenaran, Kejujuran, Keadilan</p>
+              </div>
             </div>
-          </div><!-- End Item -->
-
+          </div>
         </div>
+      </section>
 
-      </div>
-    </section><!-- /Stats Section -->
-
-    <!-- Services Section -->
-    <section id="program" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Pola</h2>
-        <p>Pola Kaderisasi<br></p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-5">
-
-          <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-            <div class="service-item">
-              <div class="img">
-                <img src="assets/img/MAPABA.jpg" class="img-fluid" alt="Sekolah Formal MAPABA">
-              </div>
-              <div class="details position-relative">
-                <div class="icon">
-                  <i class="bi bi-mortarboard"></i>
-                </div>
-                <a href="#" class="stretched-link">
-                  <h3>KADERISASI FORMAL</h3>
-                </a>
-                <p style="text-align: justify; ">
-                  Kaderisasi formal adalah proses pelatihan dan pendidikan yang dirancang secara terstruktur dan
-                  terencana untuk mempersiapkan individu menjadi pemimpin atau anggota kunci dalam suatu organisasi.
-                </p>
-                <ul style="text-align: left; color: #003366;">
-                  <h3><i class="bi bi-person-fill"></i> MAPABA</h3>
-                </ul>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-            <div class="service-item">
-              <div class="img">
-                <img src="assets/img/JURNALISTIK.jpg" class="img-fluid" alt="Sekolah Informal Jurnalistik">
-              </div>
-              <div class="details position-relative">
-                <div class="icon">
-                  <i class="bi bi-journal-text"></i>
-                </div>
-                <a href="#" class="stretched-link">
-                  <h3>KADERISASI NON FORMAL</h3>
-                </a>
-                <p style="text-align: justify;">
-                  Mengadakan kajian capter dan sekolah jurnalistik untuk menunjang akademis kader serta dapat mengasah
-                  kemampuan menulis, fotografi dan produksi konten media yang kritis dan informatif
-                </p>
-                <ul style="text-align: left; color: #003366;">
-                  <h3><i class="bi bi-book-fill me-2"></i>Kajian Chapter</h3>
-                  <h3><i class="bi bi-journal-text me-2"></i>Sekolah Jurnalistik</h3>
-                </ul>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-            <div class="service-item">
-              <div class="img">
-                <img src="assets/img/DAPOER SENI.jpg" class="img-fluid" alt="Daoer Seni">
-              </div>
-              <div class="details position-relative">
-                <div class="icon">
-                  <i class="bi bi-brush"></i>
-                </div>
-                <a href="#" class="stretched-link">
-                  <h3>DAPOER SENI</h3>
-                </a>
-                <p style="text-align: justify; ">
-                  Wadah pengembangan minat dan bakat seni kader PMII melalui ekspresi budaya, musik, teater, serta
-                  pertunjukan seni yang membangun kesadaran sosial dan keindahan dalam gerakan, Serta dapan menunjang
-                  jiwa entrepreneur anggota yang notabenenya kita kampus ekonomi
-                </p>
-                <ul style="text-align: left; color: #003366;">
-                  <h3><i class="bi bi-music-note-beamed me-2"></i>Tari</h3>
-                  <h3><i class="bi bi-pencil-fill me-2"></i>Puisi</h3>
-                  <h3><i class="bi bi-easel-fill me-2"></i>Teater</h3>
-                  <h3><i class="bi bi-briefcase-fill me-2"></i>Kewirausahaan</h3>
-
-                </ul>
-              </div>
-            </div>
-          </div><!-- End Service Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-
-    <!-- Testimonials Section -->
-
-    <!-- <section id="struktur" class="struktur section py-5" style="background-color: #003366;">
-      <div class="container text-center" data-aos="fade-up">
+      <!-- Pola Kaderisasi Section -->
+      <section id="program" class="services section">
         <div class="container section-title" data-aos="fade-up">
-          <h2 style="color: #FFD700;">Struktur</h2>
-          <p style="color:rgb(255, 255, 255);">Struktur Organisasi</p>
+          <h2>Pola</h2>
+          <p>Pola Kaderisasi</p>
         </div>
-        <div class="struktur-img">
-          <img src="assets/img/struktur.png" alt="Struktur Organisasi PMII" class="img-fluid rounded shadow"
-            width="990">
-        </div>
-      </div>
-    </section> -->
 
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-5">
+            <div class="col-xl-4 col-md-6">
+              <div class="service-item">
+                <div class="img"><img src="assets/img/MAPABA.jpg" class="img-fluid" alt="Kaderisasi Formal MAPABA"></div>
+                <div class="details position-relative">
+                  <div class="icon"><i class="bi bi-mortarboard"></i></div>
+                  <h3 data-cms="prog_1_title">KADERISASI FORMAL</h3>
+                  <p style="text-align: justify;" data-cms="prog_1_desc">
+                    Kaderisasi formal adalah proses pelatihan dan pendidikan yang dirancang secara terstruktur dan terencana untuk mempersiapkan individu menjadi pemimpin atau anggota kunci dalam suatu organisasi.
+                  </p>
+                  <div id="prog_1_list" class="mt-3"></div>
+                </div>
+              </div>
+            </div>
 
+            <div class="col-xl-4 col-md-6">
+              <div class="service-item">
+                <div class="img"><img src="assets/img/JURNALISTIK.jpg" class="img-fluid" alt="Kaderisasi Non Formal"></div>
+                <div class="details position-relative">
+                  <div class="icon"><i class="bi bi-journal-text"></i></div>
+                  <h3 data-cms="prog_2_title">KADERISASI NON FORMAL</h3>
+                  <p style="text-align: justify;" data-cms="prog_2_desc">
+                    Mengadakan kajian capter dan sekolah jurnalistik untuk menunjang akademis kader serta dapat mengasah kemampuan menulis, fotografi dan produksi konten media yang kritis dan informatif
+                  </p>
+                  <div id="prog_2_list" class="mt-3"></div>
+                </div>
+              </div>
+            </div>
 
-    <section id="testimonials" class="testimonials section dark-background">
-
-      <img src="assets/img/bg.jpg" class="testimonials-bg" alt="">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/kholid1.jpg" class="testimonial-img" alt="">
-                <h3>A. Cholid Mawardi</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Jakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
+            <div class="col-xl-4 col-md-6">
+              <div class="service-item">
+                <div class="img"><img src="assets/img/DAPOER SENI.jpg" class="img-fluid" alt="Dapoer Seni"></div>
+                <div class="details position-relative">
+                  <div class="icon"><i class="bi bi-brush"></i></div>
+                  <h3 data-cms="prog_3_title">DAPOER SENI</h3>
+                  <p style="text-align: justify;" data-cms="prog_3_desc">
+                    Wadah pengembangan minat dan bakat seni kader PMII melalui ekspresi budaya, musik, teater, serta pertunjukan seni yang membangun kesadaran sosial dan keindahan dalam gerakan, Serta dapan menunjang jiwa entrepreneur anggota yang notabenenya kita kampus ekonomi
+                  </p>
+                  <div id="prog_3_list" class="mt-3"></div>
+                </div>
               </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/said.jpg" class="testimonial-img" alt="">
-                <h3>M. Said Budairy</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Jakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/sobih.jpg" class="testimonial-img" alt="">
-                <h3>M. Sobich Ubaid</h3>
-                <h4></h4>
-
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Jakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/makmun.jpg" class="testimonial-img" alt="">
-                <h3>Makmun Syukri</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Bandung</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/hilman.jpg" class="testimonial-img" alt="">
-                <h3>Hilman Badaruddinsyah</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Bandung</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/ismail.jpg" class="testimonial-img" alt="">
-                <h3>Ismail Makki</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Yogyakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/munsif.jpg" class="testimonial-img" alt="">
-                <h3>Munsif Nakhrowi</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Yogyakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/nuril.jpg" class="testimonial-img" alt="">
-                <h3>Nuril Huda Suaidi</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Surakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/laily.jpg" class="testimonial-img" alt="">
-                <h3>Laily Mansyur</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Surakarta</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/wahab.jpg" class="testimonial-img" alt="">
-                <h3>Abd. Wahhab Jaelani</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Semarang</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/hisbullah.jpg" class="testimonial-img" alt="">
-                <h3>Hizbulloh Huda</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Surabaya</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/narbuko.jpg" class="testimonial-img" alt="">
-                <h3>M. Kholid Narbuko</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Malang</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/husain.jpg" class="testimonial-img" alt="">
-                <h3>Ahmad Hussein</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Makassar</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/mortado.jpg" class="testimonial-img" alt="">
-                <h3>KH. Abdullah Alwi Moertadho</h3>
-                <h4></h4>
-                <p>
-                  <i class="bi bi-quote quote-icon-left"></i>
-                  <span>Malang</span>
-                  <i class="bi bi-quote quote-icon-right"></i>
-                </p>
-              </div>
-            </div><!-- End testimonial item -->
-
+            </div>
           </div>
-          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Berita & Portal Literasi Section (Tampil di Halaman Depan) -->
+      <section id="berita" class="section light-background">
+        <div class="container">
+          <div class="container section-title" data-aos="fade-up">
+            <h2>Esensi Pena</h2>
+            <p>Berita &amp; Portal Literasi</p>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+            <button type="button" class="literasi-filter-btn active" data-kat="Semua" onclick="filterBerita('Semua')">Semua</button>
+            <button type="button" class="literasi-filter-btn" data-kat="Berita" onclick="filterBerita('Berita')"><i class="bi bi-newspaper me-1"></i>Berita</button>
+            <button type="button" class="literasi-filter-btn" data-kat="Sastra Budaya" onclick="filterBerita('Sastra Budaya')"><i class="bi bi-book me-1"></i>Sastra Budaya</button>
+            <button type="button" class="literasi-filter-btn" data-kat="Ekonomi" onclick="filterBerita('Ekonomi')"><i class="bi bi-cash-coin me-1"></i>Ekonomi</button>
+            <button type="button" class="literasi-filter-btn" data-kat="Opini" onclick="filterBerita('Opini')"><i class="bi bi-chat-dots me-1"></i>Opini</button>
+            <button type="button" class="literasi-filter-btn" data-kat="Artikel" onclick="filterBerita('Artikel')"><i class="bi bi-file-earmark-text me-1"></i>Artikel</button>
+          </div>
+
+          <div id="berita-grid" class="row g-4"></div>
+
+          <div class="text-center mt-5">
+            <a href="https://esensipena.blogspot.com" target="_blank" rel="noopener" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
+              <i class="bi bi-journal-richtext me-2"></i>Buka Arsip Lengkap di Esensi Pena Blogspot
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials / Tokoh Pendiri PMII -->
+      <section id="testimonials" class="testimonials section dark-background">
+        <img src="assets/img/bg.jpg" class="testimonials-bg" alt="">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper init-swiper">
+            <script type="application/json" class="swiper-config">
+              {
+                "loop": true,
+                "speed": 600,
+                "autoplay": { "delay": 5000 },
+                "slidesPerView": "auto",
+                "pagination": { "el": ".swiper-pagination", "type": "bullets", "clickable": true }
+              }
+            </script>
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/kholid1.jpg" class="testimonial-img" alt=""><h3>A. Cholid Mawardi</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Jakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/said.jpg" class="testimonial-img" alt=""><h3>M. Said Budairy</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Jakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/sobih.jpg" class="testimonial-img" alt=""><h3>M. Sobich Ubaid</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Jakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/makmun.jpg" class="testimonial-img" alt=""><h3>Makmun Syukri</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Bandung</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/hilman.jpg" class="testimonial-img" alt=""><h3>Hilman Badaruddinsyah</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Bandung</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/ismail.jpg" class="testimonial-img" alt=""><h3>Ismail Makki</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Yogyakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/munsif.jpg" class="testimonial-img" alt=""><h3>Munsif Nakhrowi</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Yogyakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/nuril.jpg" class="testimonial-img" alt=""><h3>Nuril Huda Suaidi</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Surakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/laily.jpg" class="testimonial-img" alt=""><h3>Laily Mansyur</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Surakarta</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/wahab.jpg" class="testimonial-img" alt=""><h3>Abd. Wahhab Jaelani</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Semarang</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/hisbullah.jpg" class="testimonial-img" alt=""><h3>Hizbulloh Huda</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Surabaya</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/narbuko.jpg" class="testimonial-img" alt=""><h3>M. Kholid Narbuko</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Malang</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/husain.jpg" class="testimonial-img" alt=""><h3>Ahmad Hussein</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Makassar</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+              <div class="swiper-slide"><div class="testimonial-item"><img src="assets/img/testimonials/mortado.jpg" class="testimonial-img" alt=""><h3>KH. Abdullah Alwi Moertadho</h3><p><i class="bi bi-quote quote-icon-left"></i><span>Malang</span><i class="bi bi-quote quote-icon-right"></i></p></div></div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /VIEW 1: HOME -->
+
+
+    <!-- ==================== VIEW 2: STRUKTUR ==================== -->
+    <div class="spa-view view-top-spacer" data-view="struktur">
+      <section id="struktur" class="team section light-background">
+        <div class="container section-title">
+          <h2>Ketua Umum</h2>
+          <p>KETUA UMUM Dari Masa Ke Masa</p>
+        </div>
+        <div class="container mb-5">
+          <div id="ketum-grid" class="row gy-4"></div>
         </div>
 
-      </div>
+        <div class="container section-title mt-5">
+          <h2>Kepengurusan</h2>
+          <p>STRUKTUR KEPENGURUSAN</p>
+        </div>
+        <div class="container">
+          <div id="pengurus-grid" class="row gy-4"></div>
+        </div>
+      </section>
+    </div>
 
-    </section><!-- /Testimonials Section -->
+
+    <!-- ==================== VIEW 3: DATABASE ALUMNI & PENDATAAN ==================== -->
+    <div class="spa-view view-top-spacer" data-view="alumni">
+      <section class="section light-background">
+        <div class="container">
+          <div class="alumni-hero-banner mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <span class="badge bg-warning text-dark mb-2">SISTEM INFORMASI KADER</span>
+              <h2 class="fw-bold mb-1 text-white">Database Alumni, Demisioner &amp; Anggota</h2>
+              <p class="mb-0 text-light opacity-75 small">Data terintegrasi PMII Rayon An-Nabah Komisariat ITS Mandala (Angkatan 2018 – Sekarang)</p>
+            </div>
+            <ul class="nav nav-pills bg-white bg-opacity-10 p-1 rounded-pill" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active rounded-pill text-white fw-semibold" data-bs-toggle="pill" data-bs-target="#tab-alumni-table" type="button">
+                  <i class="bi bi-table me-1"></i>Tabel Database
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link rounded-pill text-white fw-semibold" data-bs-toggle="pill" data-bs-target="#tab-alumni-form" type="button">
+                  <i class="bi bi-person-plus-fill me-1"></i>Form Pendataan
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tab-content">
+            <!-- TAB 1: TABEL DATABASE -->
+            <div class="tab-pane fade show active" id="tab-alumni-table">
+              <div class="cms-panel-card">
+                <div class="row g-3 mb-4 align-items-center">
+                  <div class="col-md-5">
+                    <div class="input-group">
+                      <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+                      <input type="text" id="alumniSearch" class="form-control" placeholder="Cari nama, telepon, atau alamat..." oninput="goAlumniPage(1)">
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <select id="alumniFilterAngkatan" class="form-select" onchange="goAlumniPage(1)">
+                      <option value="">Semua Angkatan</option>
+                    </select>
+                  </div>
+                  <div class="col-md-2">
+                    <select id="alumniFilterStatus" class="form-select" onchange="goAlumniPage(1)">
+                      <option value="">Semua Status</option>
+                      <option value="Alumni">Alumni</option>
+                      <option value="Demisioner">Demisioner</option>
+                      <option value="Anggota">Anggota</option>
+                    </select>
+                  </div>
+                  <div class="col-md-2 text-md-end">
+                    <span id="alumni-count-info" class="small text-muted fw-semibold"></span>
+                  </div>
+                </div>
+
+                <div class="table-responsive rounded-3 border">
+                  <table class="table table-hover table-striped align-middle mb-0 table-pmii">
+                    <thead>
+                      <tr>
+                        <th class="text-center" style="width:60px;">No</th>
+                        <th class="text-center" style="width:65px;">Foto</th>
+                        <th>Nama</th>
+                        <th>Prodi</th>
+                        <th class="text-center">Angkatan</th>
+                        <th>No Telepon</th>
+                        <th>Alamat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="alumni-table-body"></tbody>
+                  </table>
+                </div>
+
+                <nav class="mt-4 d-flex justify-content-center">
+                  <ul id="alumni-pagination" class="pagination pagination-sm mb-0"></ul>
+                </nav>
+              </div>
+            </div>
+
+            <!-- TAB 2: FORM PENDATAAN ALUMNI & DEMISIONER (WAJIB GOOGLE SIGN-IN) -->
+            <div class="tab-pane fade" id="tab-alumni-form">
+              <div class="cms-panel-card mx-auto" style="max-width: 720px;">
+                <h4 class="fw-bold text-primary-emphasis mb-2"><i class="bi bi-person-vcard-fill text-warning me-2"></i>Form Pendataan Alumni &amp; Demisioner</h4>
+                <p class="text-muted small mb-4">
+                  Untuk menjaga kevalidan data, alumni/demisioner wajib masuk menggunakan <strong>Akun Google</strong> terlebih dahulu sebelum mengisi formulir. Setelah dikirim, data akan diverifikasi oleh Admin dan informasi login (Username &amp; Password) akan dikirim ke email Google Anda.
+                </p>
+
+                <!-- Step 1: Google Gate -->
+                <div id="google-gate-locked" class="google-gate-box">
+                  <i class="bi bi-google text-primary fs-1 mb-2 d-block"></i>
+                  <h5 class="fw-bold">Autentikasi Google Diperlukan</h5>
+                  <p class="small text-muted mb-3">Silakan masuk dengan akun Google aktif Anda untuk membuka formulir pendataan.</p>
+                  <div id="google-signin-btn-container" class="d-flex flex-column align-items-center"></div>
+                </div>
+
+                <!-- Step 2: Unlocked Form -->
+                <form id="pendataan-form-unlocked" style="display:none;" onsubmit="submitPendataanAlumni(event)">
+                  <div class="alert alert-info d-flex justify-content-between align-items-center py-2">
+                    <span class="small"><i class="bi bi-patch-check-fill text-success me-1"></i>Terhubung sebagai: <strong id="gUserEmailBadge"></strong></span>
+                    <button type="button" class="btn btn-sm btn-link text-danger p-0" onclick="logoutGoogleGate()">Ganti Akun</button>
+                  </div>
+
+                  <div id="pendataan-success-info" class="alert alert-success d-none"></div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Nama Lengkap *</label>
+                      <input type="text" id="regNama" class="form-control" required placeholder="Contoh: Sahabat Ahmad Fauzi">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label fw-semibold">Angkatan *</label>
+                      <input type="number" id="regAngkatan" class="form-control" required min="2010" max="2035" placeholder="2021">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label fw-semibold">Status *</label>
+                      <select id="regStatus" class="form-select" required>
+                        <option value="Alumni">Alumni</option>
+                        <option value="Demisioner">Demisioner</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">No Telepon / WhatsApp *</label>
+                      <input type="tel" id="regTelepon" class="form-control" required placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Program Studi (Prodi) *</label>
+                      <input type="text" id="regProdi" class="form-control" required placeholder="S1 Manajemen / D3 Keuangan">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold">Email Google (Terverifikasi)</label>
+                      <input type="email" id="regEmailGoogle" class="form-control bg-light" readonly>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Upload Foto Profil (Opsional)</label>
+                      <input type="file" id="regFotoFile" class="form-control" accept="image/*" onchange="handlePhotoUpload(this, 'regFoto', 'regFotoPreview')">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label fw-semibold">Atau URL Foto (Opsional)</label>
+                      <div class="d-flex align-items-center gap-2">
+                        <input type="text" id="regFoto" class="form-control" placeholder="https://... atau upload file">
+                        <img id="regFotoPreview" src="assets/img/logo.png" width="38" height="38" class="rounded-circle object-fit-cover border" alt="">
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">Alamat Lengkap *</label>
+                      <textarea id="regAlamat" class="form-control" rows="3" required placeholder="Dusun, Desa, Kecamatan, Kabupaten"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 d-flex justify-content-end">
+                    <button type="submit" id="btnSubmitPendataan" class="btn btn-hero-primary">
+                      <i class="bi bi-send-check me-2"></i>Kirim Pendataan
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ==================== VIEW 4: LOGIN & PORTAL ANGGOTA ==================== -->
+    <div class="spa-view view-top-spacer" data-view="login">
+      <section class="section light-background">
+        <div class="container py-4">
+
+          <!-- Login Card -->
+          <div id="login-form-box" class="auth-card">
+            <div class="text-center mb-4">
+              <img src="assets/img/logo.png" width="64" class="mb-2" alt="PMII">
+              <h4 class="fw-bold text-primary-emphasis mb-1">Portal Login Anggota &amp; Admin</h4>
+              <p class="small text-muted mb-0">Masuk menggunakan akun anggota terverifikasi atau akun Admin CMS.</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Username</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-person-fill"></i></span>
+                  <input type="text" id="loginUsername" class="form-control" required placeholder="Masukkan username">
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-lock-fill"></i></span>
+                  <input type="password" id="loginPassword" class="form-control" required placeholder="Masukkan password">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-hero-primary w-100 py-2">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Masuk Sekarang
+              </button>
+            </form>
+            <div class="mt-4 p-3 rounded-3 bg-light border small text-muted">
+              <strong>Belum punya akun anggota?</strong><br>
+              Alumni &amp; Demisioner dapat mendaftar melalui menu <a href="javascript:void(0)" onclick="navigateTo('alumni', null, 'Database Alumni')" class="fw-bold text-primary">Database Alumni &rarr; Form Pendataan</a> dengan akun Google. Setelah diverifikasi Admin, username &amp; password akan dikirimkan ke email Anda.
+            </div>
+          </div>
+
+          <!-- Member Portal Card (Logged In - Halaman Anggota Lengkap) -->
+          <div id="member-portal-box" class="d-none">
+            <div class="admin-topbar d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold shadow" style="width:52px;height:52px;font-size:1.4rem;">
+                  <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <div>
+                  <span class="badge bg-warning text-dark mb-1" id="portalUserRole">Anggota / Alumni Terverifikasi</span>
+                  <h4 class="fw-bold text-white mb-0" id="portalUserName">Nama Anggota</h4>
+                  <small class="text-light opacity-75">
+                    @<span id="portalUserUsername">-</span> &bull; Angkatan <span id="portalUserAngkatan">-</span> &bull; <span id="portalUserEmail">-</span>
+                  </small>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button id="btnOpenAdminFromPortal" class="btn btn-warning btn-sm fw-bold rounded-pill px-3 text-dark d-none" onclick="navigateTo('admin', null, 'Admin CMS')">
+                  <i class="bi bi-speedometer2 me-1"></i>Dashboard Admin CMS
+                </button>
+                <button class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-semibold" onclick="openOwnPasswordModal()">
+                  <i class="bi bi-key-fill me-1"></i>Ubah Password
+                </button>
+                <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="handleLogout()">
+                  <i class="bi bi-box-arrow-right me-1"></i>Keluar
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabs Halaman Anggota -->
+            <ul class="nav nav-pills cms-topbar-nav mb-4" role="tablist">
+              <li class="nav-item">
+                <button class="cms-nav-btn active" data-bs-toggle="pill" data-bs-target="#member-tab-profil" type="button">
+                  <i class="bi bi-person-lines-fill"></i> Profil Lengkap Diri
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="cms-nav-btn" data-bs-toggle="pill" data-bs-target="#member-tab-direktori" type="button" onclick="renderMemberDirectory()">
+                  <i class="bi bi-people-fill"></i> Data Alumni, Demisioner &amp; Anggota
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="cms-nav-btn" data-bs-toggle="pill" data-bs-target="#member-tab-struktur" type="button" onclick="renderMemberStruktur()">
+                  <i class="bi bi-diagram-3-fill"></i> Struktur Organisasi
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- Tab Anggota 1: Profil Lengkap Diri (Opsional / Tidak Diwajibkan) -->
+              <div class="tab-pane fade show active" id="member-tab-profil">
+                <div class="cms-panel-card">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <div>
+                      <h5 class="fw-bold mb-0"><i class="bi bi-person-vcard text-primary me-2"></i>Profil Lengkap Diri</h5>
+                      <small class="text-muted">Silakan lengkapi data diri Anda sesuai kebutuhan. Seluruh kolom bersifat <strong>opsional (tidak diwajibkan)</strong>.</small>
+                    </div>
+                    <span class="badge bg-info text-dark">Opsional</span>
+                  </div>
+                  <form onsubmit="saveMemberProfile(event)" class="row g-3">
+                    <div class="col-12 d-flex flex-wrap align-items-center gap-3 p-3 rounded-3 bg-light border">
+                      <img id="profFotoPreview" src="assets/img/logo.png" width="70" height="70" class="rounded-circle object-fit-cover border border-2 border-primary" alt="Foto Profil">
+                      <div class="flex-grow-1 row g-2">
+                        <div class="col-md-6">
+                          <label class="form-label small fw-bold mb-1">Upload Foto Profil (Opsional)</label>
+                          <input type="file" class="form-control form-control-sm" accept="image/*" onchange="handlePhotoUpload(this, 'profFoto', 'profFotoPreview')">
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label small fw-bold mb-1">Atau URL Foto</label>
+                          <input id="profFoto" class="form-control form-control-sm" placeholder="https://... atau upload file">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold">Nama Lengkap</label>
+                      <input id="profNama" class="form-control" placeholder="Nama lengkap Anda">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label small fw-bold">Angkatan</label>
+                      <input id="profAngkatan" type="number" class="form-control" placeholder="Contoh: 2022">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label small fw-bold">Status Keanggotaan</label>
+                      <select id="profStatus" class="form-select">
+                        <option value="Alumni">Alumni</option>
+                        <option value="Demisioner">Demisioner</option>
+                        <option value="Anggota">Anggota Aktif</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">No Telepon / WhatsApp</label>
+                      <input id="profTelepon" class="form-control" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Tempat, Tanggal Lahir</label>
+                      <input id="profTtl" class="form-control" placeholder="Contoh: Jember, 12 Mei 2002">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Email</label>
+                      <input id="profEmail" type="email" class="form-control" placeholder="email@gmail.com">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Jurusan / Program Studi</label>
+                      <input id="profJurusan" class="form-control" placeholder="Contoh: S1 Manajemen / D3 Keuangan">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Jenjang Kaderisasi</label>
+                      <input id="profJenjang" class="form-control" placeholder="Contoh: MAPABA, PKD, SIG">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Pekerjaan / Aktivitas Saat Ini</label>
+                      <input id="profPekerjaan" class="form-control" placeholder="Contoh: Mahasiswa / Wirausaha / Karyawan">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small fw-bold">Alamat Lengkap</label>
+                      <textarea id="profAlamat" class="form-control" rows="2" placeholder="Alamat domisili saat ini"></textarea>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label small fw-bold">Bio / Catatan Singkat</label>
+                      <textarea id="profBio" class="form-control" rows="2" placeholder="Pesan atau catatan singkat untuk sesama kader..."></textarea>
+                    </div>
+                    <div class="col-12 text-end">
+                      <button type="submit" class="btn btn-hero-primary"><i class="bi bi-check2-circle me-2"></i>Simpan Profil Diri</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Tab Anggota 2: View Data Alumni, Demisioner & Anggota Aktif -->
+              <div class="tab-pane fade" id="member-tab-direktori">
+                <div class="cms-panel-card">
+                  <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-md-5">
+                      <input type="text" id="memDirSearch" class="form-control" placeholder="Cari nama, angkatan, telepon, alamat..." oninput="renderMemberDirectory()">
+                    </div>
+                    <div class="col-md-3">
+                      <select id="memDirFilterStatus" class="form-select" onchange="renderMemberDirectory()">
+                        <option value="">Semua Status</option>
+                        <option value="Alumni">Alumni</option>
+                        <option value="Demisioner">Demisioner</option>
+                        <option value="Anggota">Anggota Aktif</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                      <span id="memDirCount" class="small text-muted fw-semibold"></span>
+                    </div>
+                  </div>
+                  <div class="table-responsive border rounded-3" style="max-height: 500px; overflow-y:auto;">
+                    <table class="table table-hover table-striped align-middle mb-0 table-pmii">
+                      <thead class="sticky-top">
+                        <tr>
+                          <th class="text-center">No</th>
+                          <th class="text-center">Foto</th>
+                          <th>Nama</th>
+                          <th>Prodi</th>
+                          <th class="text-center">Angkatan</th>
+                          <th>Status</th>
+                          <th>No Telepon</th>
+                          <th>Alamat</th>
+                        </tr>
+                      </thead>
+                      <tbody id="member-dir-tbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab Anggota 3: View Struktur Organisasi -->
+              <div class="tab-pane fade" id="member-tab-struktur">
+                <div class="cms-panel-card">
+                  <h5 class="fw-bold text-primary-emphasis mb-3"><i class="bi bi-award-fill text-warning me-2"></i>Ketua Umum Dari Masa Ke Masa</h5>
+                  <div id="member-ketum-grid" class="row g-3 mb-5 team"></div>
+                  <h5 class="fw-bold text-primary-emphasis mb-3"><i class="bi bi-diagram-3-fill text-warning me-2"></i>Struktur Kepengurusan Aktif</h5>
+                  <div id="member-pengurus-grid" class="row g-3 team"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+
+    <!-- ==================== VIEW 5: ADMIN CMS ==================== -->
+    <div class="spa-view view-top-spacer" data-view="admin">
+      <section class="section light-background">
+        <div class="container-fluid px-3 px-md-4 px-xl-5" style="max-width: 1680px;">
+          <!-- Executive Top Bar -->
+          <div class="admin-topbar d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold shadow" style="width:52px;height:52px;font-size:1.4rem;">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <div>
+                <span class="badge bg-warning text-dark mb-1">WEB ADMIN CMS &bull; PMII RAYON AN-NABAH</span>
+                <h3 class="fw-bold text-white mb-0">Dashboard Manajemen Konten &amp; Kader</h3>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" onclick="navigateTo('home', 'beranda', 'Beranda')"><i class="bi bi-eye me-1"></i>Lihat Web</button>
+              <button class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-semibold" onclick="openChangePasswordModal('admin', 'Admin Rayon An-Nabah', 'admin')"><i class="bi bi-key-fill me-1"></i>Ubah Password Admin</button>
+              <button class="btn btn-warning btn-sm rounded-pill px-3 fw-bold text-dark" onclick="pushAllToGas()"><i class="bi bi-cloud-upload me-1"></i>Sinkronkan Sheets</button>
+              <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="admin-stat-card">
+                <div class="admin-stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-people-fill"></i></div>
+                <div>
+                  <div class="small text-muted fw-semibold">Total Kader &amp; Alumni</div>
+                  <div class="fs-4 fw-bold text-dark" id="kpiTotalAnggota">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="admin-stat-card">
+                <div class="admin-stat-icon bg-warning bg-opacity-25 text-warning"><i class="bi bi-hourglass-split"></i></div>
+                <div>
+                  <div class="small text-muted fw-semibold">Menunggu Verifikasi</div>
+                  <div class="fs-4 fw-bold text-dark" id="kpiPendingVerif">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="admin-stat-card">
+                <div class="admin-stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-newspaper"></i></div>
+                <div>
+                  <div class="small text-muted fw-semibold">Berita &amp; Literasi</div>
+                  <div class="fs-4 fw-bold text-dark" id="kpiTotalBerita">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="admin-stat-card">
+                <div class="admin-stat-icon bg-info bg-opacity-10 text-info"><i class="bi bi-diagram-3-fill"></i></div>
+                <div>
+                  <div class="small text-muted fw-semibold">Struktur Organisasi</div>
+                  <div class="fs-4 fw-bold text-dark" id="kpiTotalStruktur">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Full-Width CMS Navigation Bar -->
+          <div class="cms-topbar-nav mb-4">
+            <button class="cms-nav-btn active" data-tab="cms-tab-konten" onclick="switchCmsTab('cms-tab-konten')"><i class="bi bi-pencil-square"></i> Konten &amp; Tulisan Web</button>
+            <button class="cms-nav-btn" data-tab="cms-tab-berita" onclick="switchCmsTab('cms-tab-berita')"><i class="bi bi-newspaper"></i> Berita &amp; Literasi</button>
+            <button class="cms-nav-btn" data-tab="cms-tab-struktur" onclick="switchCmsTab('cms-tab-struktur')"><i class="bi bi-diagram-3"></i> Struktur Pengurus</button>
+            <button class="cms-nav-btn" data-tab="cms-tab-daftar-anggota" onclick="switchCmsTab('cms-tab-daftar-anggota')"><i class="bi bi-people-fill"></i> Daftar Alumni, Demisioner &amp; Anggota</button>
+            <button class="cms-nav-btn" data-tab="cms-tab-verifikasi" onclick="switchCmsTab('cms-tab-verifikasi')">
+              <i class="bi bi-person-check"></i> Verifikasi &amp; Akun <span id="pending-count-badge" class="badge bg-danger ms-1">0</span>
+            </button>
+            <button class="cms-nav-btn" data-tab="cms-tab-config" onclick="switchCmsTab('cms-tab-config')"><i class="bi bi-gear-fill"></i> Apps Script &amp; OAuth</button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12">
+              <!-- TAB CMS 1: KONTEN WEBSITE -->
+              <div id="cms-tab-konten" class="cms-tab-pane cms-panel-card">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <div>
+                    <h5 class="fw-bold mb-0">Editor Konten &amp; Tulisan Website</h5>
+                    <small class="text-muted">Perubahan langsung tersinkronisasi ke seluruh halaman website.</small>
+                  </div>
+                </div>
+                <form onsubmit="saveCmsContent(event)">
+                  <div class="cms-fieldset">
+                    <div class="cms-fieldset-title"><i class="bi bi-house-door-fill"></i> Bagian Hero (Halaman Depan)</div>
+                    <div class="row g-3">
+                      <div class="col-md-6"><label class="form-label small fw-bold">Hero Subjudul</label><input id="cms_hero_subtitle" class="form-control"></div>
+                      <div class="col-md-6"><label class="form-label small fw-bold">Hero Judul Utama</label><input id="cms_hero_title" class="form-control"></div>
+                      <div class="col-md-6"><label class="form-label small fw-bold">Hero Deskripsi</label><input id="cms_hero_desc" class="form-control"></div>
+                      <div class="col-md-3"><label class="form-label small fw-bold">Hero Tagline</label><input id="cms_hero_tag" class="form-control"></div>
+                      <div class="col-md-3"><label class="form-label small fw-bold">Teks Tombol Hero</label><input id="cms_hero_btn" class="form-control"></div>
+                    </div>
+                  </div>
+
+                  <div class="cms-fieldset">
+                    <div class="cms-fieldset-title"><i class="bi bi-info-circle-fill"></i> Tentang Kami, Sejarah &amp; Visi Misi</div>
+                    <div class="row g-3">
+                      <div class="col-12"><label class="form-label small fw-bold">Tujuan PMII</label><textarea id="cms_tujuan_pmii" class="form-control" rows="2"></textarea></div>
+                      <div class="col-12"><label class="form-label small fw-bold">Sejarah PMII &amp; Rayon An-Nabah</label><textarea id="cms_sejarah" class="form-control" rows="5"></textarea></div>
+                      <div class="col-12"><label class="form-label small fw-bold">Visi</label><input id="cms_visi" class="form-control"></div>
+                      <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <label class="form-label small fw-bold mb-0">Daftar Misi Organisasi</label>
+                          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="addMisiInput()"><i class="bi bi-plus-circle me-1"></i>Tambah Misi</button>
+                        </div>
+                        <div id="cms-misi-list" class="d-flex flex-column gap-2"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cms-fieldset">
+                    <div class="cms-fieldset-title"><i class="bi bi-stars"></i> Tri Nilai &amp; Pola Kaderisasi</div>
+                    <div class="row g-3">
+                      <div class="col-md-4"><label class="form-label small fw-bold">Tri Moto</label><input id="cms_tri_moto_desc" class="form-control"></div>
+                      <div class="col-md-4"><label class="form-label small fw-bold">Tri Khidmat</label><input id="cms_tri_khidmat_desc" class="form-control"></div>
+                      <div class="col-md-4"><label class="form-label small fw-bold">Tri Komitmen</label><input id="cms_tri_komitmen_desc" class="form-control"></div>
+                      <div class="col-md-4"><label class="form-label small fw-bold">Program 1 (Formal)</label><textarea id="cms_prog_1_desc" class="form-control" rows="3"></textarea></div>
+                      <div class="col-md-4"><label class="form-label small fw-bold">Program 2 (Non Formal)</label><textarea id="cms_prog_2_desc" class="form-control" rows="3"></textarea></div>
+                      <div class="col-md-4"><label class="form-label small fw-bold">Program 3 (Dapoer Seni)</label><textarea id="cms_prog_3_desc" class="form-control" rows="3"></textarea></div>
+                    </div>
+                  </div>
+
+                  <div class="cms-fieldset">
+                    <div class="cms-fieldset-title"><i class="bi bi-geo-alt-fill"></i> Kontak &amp; Footer</div>
+                    <div class="row g-3">
+                      <div class="col-md-6"><label class="form-label small fw-bold">Alamat Sekretariat</label><input id="cms_footer_alamat" class="form-control"></div>
+                      <div class="col-md-3"><label class="form-label small fw-bold">Telepon</label><input id="cms_footer_telepon" class="form-control"></div>
+                      <div class="col-md-3"><label class="form-label small fw-bold">Email</label><input id="cms_footer_email" class="form-control"></div>
+                      <div class="col-12"><label class="form-label small fw-bold">Copyright Footer</label><input id="cms_footer_copyright" class="form-control"></div>
+                    </div>
+                  </div>
+
+                  <div class="text-end">
+                    <button type="submit" class="btn btn-hero-primary"><i class="bi bi-save2 me-2"></i>Simpan Semua Perubahan Konten</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- TAB CMS 2: BERITA & LITERASI -->
+              <div id="cms-tab-berita" class="cms-tab-pane cms-panel-card d-none">
+                <h5 class="fw-bold mb-3">Tambah Berita / Portal Literasi</h5>
+                <form onsubmit="addBeritaItem(event)" class="row g-2 mb-4 pb-4 border-bottom">
+                  <div class="col-md-6"><input id="newBeritaJudul" class="form-control" required placeholder="Judul Berita / Karya Literasi"></div>
+                  <div class="col-md-3">
+                    <select id="newBeritaKategori" class="form-select">
+                      <option value="Berita">Berita</option>
+                      <option value="Sastra Budaya">Sastra Budaya</option>
+                      <option value="Ekonomi">Ekonomi</option>
+                      <option value="Opini">Opini</option>
+                      <option value="Artikel">Artikel</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3"><input id="newBeritaTanggal" type="date" class="form-control"></div>
+                  <div class="col-md-4"><input id="newBeritaPenulis" class="form-control" placeholder="Nama Penulis"></div>
+                  <div class="col-md-4"><input id="newBeritaGambar" class="form-control" placeholder="URL Gambar (opsional)"></div>
+                  <div class="col-md-4"><input id="newBeritaLink" class="form-control" placeholder="Link Blogspot (opsional)"></div>
+                  <div class="col-12"><input id="newBeritaRingkasan" class="form-control" required placeholder="Ringkasan singkat..."></div>
+                  <div class="col-12"><textarea id="newBeritaKonten" class="form-control" rows="3" placeholder="Isi lengkap berita / artikel..."></textarea></div>
+                  <div class="col-12 text-end"><button type="submit" class="btn btn-primary rounded-pill px-4" style="background:#003366;">+ Publikasikan</button></div>
+                </form>
+                <h6 class="fw-bold">Daftar Berita &amp; Literasi Terbit</h6>
+                <div id="cms-berita-list"></div>
+              </div>
+
+              <!-- TAB CMS 3: STRUKTUR -->
+              <div id="cms-tab-struktur" class="cms-tab-pane cms-panel-card d-none">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold mb-0">Kelola Struktur Kepengurusan (CRUD)</h5>
+                  <button type="button" id="btnCancelEditStruktur" class="btn btn-sm btn-outline-secondary rounded-pill d-none" onclick="resetStrukturForm()">Batal Edit</button>
+                </div>
+                <form onsubmit="saveStrukturItem(event)" class="row g-2 mb-4 pb-4 border-bottom">
+                  <input type="hidden" id="editStrukturId">
+                  <div class="col-md-3">
+                    <select id="newStrukturTipe" class="form-select">
+                      <option value="pengurus">Pengurus Aktif</option>
+                      <option value="ketum">Ketum Terdahulu</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3"><input id="newStrukturNama" class="form-control" required placeholder="Nama Lengkap"></div>
+                  <div class="col-md-3"><input id="newStrukturJabatan" class="form-control" required placeholder="Jabatan / Periode"></div>
+                  <div class="col-md-3"><input id="newStrukturFoto" class="form-control" placeholder="Path/URL Foto (assets/img/...)"></div>
+                  <div class="col-md-3"><input id="newStrukturIg" class="form-control" placeholder="Link Instagram"></div>
+                  <div class="col-md-3"><input id="newStrukturFb" class="form-control" placeholder="Link Facebook"></div>
+                  <div class="col-md-3"><input id="newStrukturX" class="form-control" placeholder="Link X / Twitter"></div>
+                  <div class="col-md-3"><input id="newStrukturLinkedin" class="form-control" placeholder="Link LinkedIn"></div>
+                  <div class="col-12 text-end">
+                    <button type="submit" id="btnSubmitStruktur" class="btn btn-primary rounded-pill px-4" style="background:#003366;">+ Tambah ke Struktur</button>
+                  </div>
+                </form>
+                <div id="cms-struktur-list" style="max-height: 450px; overflow-y:auto;"></div>
+              </div>
+
+              <!-- TAB CMS 4A: MENU DAFTAR ALUMNI, DEMISIONER & ANGGOTA LENGKAP (CRUD) -->
+              <div id="cms-tab-daftar-anggota" class="cms-tab-pane cms-panel-card d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+                  <div>
+                    <h5 class="fw-bold mb-0">Daftar Lengkap Alumni, Demisioner &amp; Anggota Aktif</h5>
+                    <small class="text-muted" id="cms-anggota-total-info"></small>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-hero-primary" onclick="openAdminMemberModal()">
+                    <i class="bi bi-person-plus-fill me-1"></i>Tambah Data Baru
+                  </button>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-md-4">
+                    <input type="text" id="cmsAnggotaSearch" class="form-control form-control-sm" placeholder="Cari nama, telepon, alamat, jurusan..." oninput="renderCmsAnggotaTable()">
+                  </div>
+                  <div class="col-md-3">
+                    <select id="cmsAnggotaFilterStatus" class="form-select form-select-sm" onchange="renderCmsAnggotaTable()">
+                      <option value="">Semua Status</option>
+                      <option value="Alumni">Alumni</option>
+                      <option value="Demisioner">Demisioner</option>
+                      <option value="Anggota">Anggota Aktif</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <select id="cmsAnggotaFilterAngkatan" class="form-select form-select-sm" onchange="renderCmsAnggotaTable()">
+                      <option value="">Semua Angkatan</option>
+                    </select>
+                  </div>
+                  <div class="col-md-2">
+                    <select id="cmsAnggotaFilterVerif" class="form-select form-select-sm" onchange="renderCmsAnggotaTable()">
+                      <option value="">Semua Verifikasi</option>
+                      <option value="Terverifikasi">Terverifikasi</option>
+                      <option value="Menunggu Verifikasi">Pending</option>
+                      <option value="Ditolak">Ditolak</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="table-responsive border rounded-3 shadow-sm" style="max-height: 580px; overflow-y:auto;">
+                  <table class="table table-hover table-striped align-middle mb-0 table-pmii">
+                    <thead class="sticky-top">
+                      <tr>
+                        <th class="text-center" style="width:55px;">No</th>
+                        <th class="text-center" style="width:60px;">Foto</th>
+                        <th style="min-width:190px;">Nama</th>
+                        <th class="text-center" style="width:95px;">Angkatan</th>
+                        <th class="text-center" style="width:105px;">Status</th>
+                        <th style="min-width:130px;">No Telepon</th>
+                        <th style="min-width:220px;">Alamat</th>
+                        <th style="min-width:140px;">Prodi / Jenjang</th>
+                        <th class="text-center" style="width:120px;">Verifikasi</th>
+                        <th class="text-center" style="width:100px;">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cms-anggota-crud-list"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- TAB CMS 4B: VERIFIKASI ALUMNI & AKUN LOGIN -->
+              <div id="cms-tab-verifikasi" class="cms-tab-pane cms-panel-card d-none">
+                <h5 class="fw-bold mb-2">Verifikasi Pendaftar Alumni &amp; Demisioner</h5>
+                <p class="small text-muted">Menyetujui pendaftar akan otomatis membuatkan <strong>Username &amp; Password</strong> anggota dan mengirimkannya ke email Google pendaftar.</p>
+                <div id="cms-verifikasi-list" class="mb-4"></div>
+
+                <hr class="my-4">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 mt-3 gap-2">
+                  <h6 class="fw-bold mb-0">Daftar Akun Login Anggota &amp; Admin (CRUD)</h6>
+                  <button type="button" class="btn btn-sm btn-hero-primary" onclick="openAdminUserModal()">
+                    <i class="bi bi-person-plus-fill me-1"></i>Tambah Akun
+                  </button>
+                </div>
+                <div class="table-responsive border rounded-3">
+                  <table class="table table-sm table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                      <tr><th>Username</th><th>Nama</th><th>Role</th><th>Angkatan</th><th>Email</th><th>Status</th><th class="text-center">Aksi</th></tr>
+                    </thead>
+                    <tbody id="cms-users-list"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- TAB CMS 5: KONFIGURASI APPS SCRIPT & GOOGLE OAUTH -->
+              <div id="cms-tab-config" class="cms-tab-pane cms-panel-card d-none">
+                <h5 class="fw-bold mb-3">Integrasi Google Apps Script &amp; Google Sign-In</h5>
+                <form onsubmit="saveGasConfig(event)" class="row g-3 mb-4">
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">URL Web App Google Apps Script</label>
+                    <input id="cfgGasUrl" class="form-control" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+                    <div class="form-text">Salin kode dari file <code>apps-script/Code.gs</code> ke Google Apps Script &rarr; Deploy sebagai Web App (Anyone).</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold">Google OAuth Client ID (untuk tombol Login Google)</label>
+                    <input id="cfgGoogleClientId" class="form-control" placeholder="1234567890-abcdefg.apps.googleusercontent.com">
+                  </div>
+                  <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-hero-primary">Simpan Konfigurasi</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
 
   </main>
 
-  <footer id="footer" class="footer" style="background-color: #003366; color: white;">
-
+  <!-- Synchronized Footer -->
+  <footer id="footer" class="footer">
     <div class="container footer-top py-5">
       <div class="row gy-4">
-
-        <!-- PMII Info -->
         <div class="col-lg-4 col-md-6 footer-about">
-          <h5 class="fw-bold" style="color: #FFD700;">PMII Rayon An-Nabah</h5>
-          <p>Pergerakan Mahasiswa Islam Indonesia (PMII) <br> Rayon An-Nabah<br>
-            Komisariat ITS Mandala</p>
-          <div class="social-links d-flex mt-3 gap-3">
-            <a href="mailto:rayonannabah@gmail.com" class="text-white fs-5" target="_blank" rel="noopener noreferrer"
-              aria-label="Email">
-              <i class="bi bi-envelope-fill"></i>
-            </a>
-
-            <a href="https://www.youtube.com/@pmiirayonannabahkomala8415" class="text-white fs-5" target="_blank"
-              rel="noopener noreferrer" aria-label="YouTube">
-              <i class="bi bi-youtube"></i>
-            </a>
-
-            <a href="https://instagram.com/pmii.rayon.an_nabah?igshid=MWFzZmF1c2tvenk4YQ==" class="text-white fs-5"
-              target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <i class="bi bi-instagram"></i>
-            </a>
-
-            <a href="https://web.facebook.com/profile.php?id=100079277890359" class="text-white fs-5" target="_blank"
-              rel="noopener noreferrer" aria-label="Facebook">
-              <i class="bi bi-facebook"></i>
-            </a>
-
-            <a href="https://x.com/annabahkecceh" class="text-white fs-5" target="_blank" rel="noopener noreferrer"
-              aria-label="Twitter">
-              <i class="bi bi-twitter-x"></i>
-            </a>
-
-            <a href="https://esensipena.blogspot.com" class="text-white fs-5" target="_blank" rel="noopener noreferrer"
-              aria-label="Blog">
-              <i class="bi bi-journal-text"></i>
-            </a>
-
-            <a href="https://www.tiktok.com/@rayonannabah" class="text-white fs-5" target="_blank"
-              rel="noopener noreferrer" aria-label="TikTok">
-              <i class="bi bi-tiktok"></i>
-            </a>
+          <h5 class="fw-bold" style="color: #FFD700;" data-cms="footer_title">PMII Rayon An-Nabah</h5>
+          <p data-cms="footer_desc">Pergerakan Mahasiswa Islam Indonesia (PMII) Rayon An-Nabah Komisariat ITS Mandala</p>
+          <div class="social-links d-flex mt-3 gap-2">
+            <a href="mailto:rayonannabah@gmail.com" target="_blank" rel="noopener" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+            <a href="https://www.youtube.com/@pmiirayonannabahkomala8415" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="https://instagram.com/pmii.rayon.an_nabah?igshid=MWFzZmF1c2tvenk4YQ==" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://web.facebook.com/profile.php?id=100079277890359" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://x.com/annabahkecceh" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://esensipena.blogspot.com" target="_blank" rel="noopener" aria-label="Blog"><i class="bi bi-journal-text"></i></a>
+            <a href="https://www.tiktok.com/@rayonannabah" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
           </div>
-
-
         </div>
 
-        <!-- Halaman (Tetap) -->
         <div class="col-lg-2 col-md-3 footer-links">
           <h5 class="fw-bold" style="color: #FFD700;">Halaman</h5>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#beranda" class="text-white">Beranda</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#tentangkami" class="text-white">Tentang Kami</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#program" class="text-white">Pola Kaderisasi</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="team.html" class="text-white">Struktur</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="databasealumni.html" class="text-white">DataBase</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#footer" class="text-white">Kontak</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="javascript:void(0)" onclick="navigateTo('home', 'beranda', 'Beranda')" class="text-white">Beranda</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="javascript:void(0)" onclick="navigateTo('home', 'tentangkami', 'Tentang Kami')" class="text-white">Tentang Kami</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="javascript:void(0)" onclick="navigateTo('home', 'program', 'Pola Kaderisasi')" class="text-white">Pola Kaderisasi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="javascript:void(0)" onclick="navigateTo('struktur', null, 'Struktur')" class="text-white">Struktur</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="javascript:void(0)" onclick="navigateTo('alumni', null, 'Database Alumni')" class="text-white">Database Alumni</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="javascript:void(0)" onclick="navigateTo('login', null, 'Login')" class="text-white">Login Anggota</a></li>
           </ul>
         </div>
 
-        <!-- Kontak -->
         <div class="col-lg-6 col-md-6">
           <h5 class="fw-bold" style="color: #FFD700;">Hubungi Kami</h5>
           <p>
-            <a href="https://maps.app.goo.gl/DWDGjU1UePcFbvCa9" target="_blank"
-              class="text-white text-decoration-underline">
-              <i class="bi bi-geo-alt-fill"></i> Sekretariat PMII Rayon An Nabah, Jl. Sumatera, Gang Melati No. 77 RT:
-              1, RW: 4, Sumbersari
+            <a href="https://maps.app.goo.gl/DWDGjU1UePcFbvCa9" target="_blank" class="text-white text-decoration-underline">
+              <i class="bi bi-geo-alt-fill text-warning me-1"></i>
+              <span data-cms="footer_alamat">Sekretariat PMII Rayon An Nabah, Jl. Sumatera, Gang Melati No. 77 RT: 1, RW: 4, Sumbersari</span>
             </a>
           </p>
-          <p><i class="bi bi-telephone-fill"></i> +6285236398673</p>
-          <p><i class="bi bi-envelope-fill"></i> rayonannabah@gmail.com</p>
+          <p><i class="bi bi-telephone-fill text-warning me-1"></i> <span data-cms="footer_telepon">+6285236398673</span></p>
+          <p><i class="bi bi-envelope-fill text-warning me-1"></i> <span data-cms="footer_email">rayonannabah@gmail.com</span></p>
         </div>
-
       </div>
     </div>
 
-    <!-- Copyright Bar -->
-    <div style="background-color: #FFD700; color: black; width: 100%;">
+    <div style="background-color: #FFD700; color: #001f3f; width: 100%;">
       <div class="container text-center py-3">
-        <p class="mb-0">© 2025 <strong class="sitename">PMII Rayon An-Nabah</strong> - All Rights Reserved PMII</p>
+        <p class="mb-0 fw-bold" data-cms="footer_copyright">© 2025 PMII Rayon An-Nabah - All Rights Reserved PMII</p>
       </div>
     </div>
-
   </footer>
 
+  <!-- Modal Pembaca Berita & Portal Literasi -->
+  <div class="modal fade" id="articleModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content rounded-4 overflow-hidden">
+        <div class="modal-header" style="background:#003366; color:#FFD700;">
+          <h5 class="modal-title fw-bold" id="articleModalTitle">Judul Artikel</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <img id="articleModalImg" src="" class="w-100 rounded-3 mb-3" style="max-height:300px; object-fit:cover;" alt="">
+          <div id="articleModalMeta" class="mb-3 small text-muted"></div>
+          <div id="articleModalBody" style="line-height:1.8; text-align:justify;"></div>
+        </div>
+        <div class="modal-footer">
+          <a id="articleModalExtLink" href="#" target="_blank" rel="noopener" class="btn btn-outline-primary rounded-pill">Buka di Esensi Pena <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+          <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Google Auth Fallback (saat Google Client ID belum diisi di CMS) -->
+  <div class="modal fade" id="googleFallbackModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header" style="background:#003366; color:#FFD700;">
+          <h5 class="modal-title fw-bold"><i class="bi bi-google me-2"></i>Verifikasi Email Google</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="confirmGoogleFallback(event)">
+          <div class="modal-body p-4">
+            <p class="small text-muted">Masukkan akun Google Anda untuk melanjutkan pendataan dan menerima email autentikasi serta informasi verifikasi admin.</p>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Alamat Email Google (@gmail.com) *</label>
+              <input type="email" id="fallbackGoogleEmail" class="form-control" required placeholder="namaanda@gmail.com">
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-semibold">Nama Akun Google</label>
+              <input type="text" id="fallbackGoogleName" class="form-control" placeholder="Nama lengkap Anda">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4" style="background:#003366;">Lanjutkan dengan Google</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal View Detail Lengkap Anggota (Admin CMS) -->
+  <div class="modal fade" id="adminViewMemberModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 overflow-hidden">
+        <div class="modal-header" style="background:#003366; color:#FFD700;">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-vcard-fill me-2"></i>Detail Lengkap Data Kader</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="adminViewMemberBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary rounded-pill px-4" id="btnEditFromViewModal"><i class="bi bi-pencil-square me-1"></i>Edit Data Ini</button>
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Anggota (Admin CMS CRUD) -->
+  <div class="modal fade" id="adminMemberModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header" style="background:#003366; color:#FFD700;">
+          <h5 class="modal-title fw-bold" id="adminMemberModalTitle">Tambah / Edit Data Anggota</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="saveAdminMember(event)">
+          <div class="modal-body p-4 row g-3">
+            <input type="hidden" id="admMemberId">
+            <div class="col-12">
+              <label class="form-label small fw-bold">Nama Lengkap *</label>
+              <input id="admMemberNama" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Angkatan *</label>
+              <input id="admMemberAngkatan" type="number" class="form-control" required min="2010" max="2035">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Status *</label>
+              <select id="admMemberStatus" class="form-select">
+                <option value="Alumni">Alumni</option>
+                <option value="Demisioner">Demisioner</option>
+                <option value="Anggota">Anggota</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Verifikasi *</label>
+              <select id="admMemberVerifikasi" class="form-select">
+                <option value="Terverifikasi">Terverifikasi</option>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">No Telepon</label>
+              <input id="admMemberTelepon" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Email Google</label>
+              <input id="admMemberEmail" type="email" class="form-control">
+              <div class="form-check mt-1">
+                <input class="form-check-input" type="checkbox" id="admMemberSendAccount" checked>
+                <label class="form-check-label small text-primary-emphasis" for="admMemberSendAccount">
+                  Otomatis buat akun &amp; kirim Username/Password ke email
+                </label>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Tempat, Tgl Lahir</label>
+              <input id="admMemberTtl" class="form-control" placeholder="Opsional">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Jurusan / Prodi</label>
+              <input id="admMemberJurusan" class="form-control" placeholder="Opsional">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Jenjang Kaderisasi</label>
+              <input id="admMemberJenjang" class="form-control" placeholder="MAPABA, PKD, SIG">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Upload Foto (Opsional)</label>
+              <input type="file" class="form-control form-control-sm" accept="image/*" onchange="handlePhotoUpload(this, 'admMemberFoto', 'admMemberFotoPreview')">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Atau URL Foto</label>
+              <div class="d-flex align-items-center gap-2">
+                <input id="admMemberFoto" class="form-control form-control-sm" placeholder="https://... atau path lokal">
+                <img id="admMemberFotoPreview" src="assets/img/logo.png" width="34" height="34" class="rounded-circle object-fit-cover border" alt="">
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Alamat</label>
+              <textarea id="admMemberAlamat" class="form-control" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4" style="background:#003366;">Simpan Data</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ubah Password Admin & Anggota -->
+  <div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header" style="background:#003366; color:#FFD700;">
+          <h5 class="modal-title fw-bold"><i class="bi bi-key-fill me-2"></i>Ubah Password Akun</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="submitChangePassword(event)">
+          <div class="modal-body p-4">
+            <input type="hidden" id="cpUsername">
+            <div class="alert alert-light border mb-3 py-2">
+              <div class="small text-muted">Akun Target:</div>
+              <strong id="cpDisplayInfo">-</strong>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Password Baru *</label>
+              <input type="password" id="cpNewPassword" class="form-control" required minlength="4" placeholder="Minimal 4 karakter">
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-bold">Konfirmasi Password Baru *</label>
+              <input type="password" id="cpConfirmPassword" class="form-control" required minlength="4" placeholder="Ulangi password baru">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4" style="background:#003366;">Simpan Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Akun Login (Admin CMS CRUD) -->
+  <div class="modal fade" id="adminUserModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header" style="background:#003366; color:#FFD700;">
+          <h5 class="modal-title fw-bold" id="adminUserModalTitle">Tambah / Edit Akun Login</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="saveAdminUser(event)">
+          <div class="modal-body p-4 row g-3">
+            <input type="hidden" id="admUserOrigUsername">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Username *</label>
+              <input id="admUserUsername" class="form-control" required placeholder="tanpa spasi">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Role *</label>
+              <select id="admUserRole" class="form-select">
+                <option value="anggota">Anggota / Alumni</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label small fw-bold">Nama Lengkap *</label>
+              <input id="admUserNama" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Angkatan</label>
+              <input id="admUserAngkatan" class="form-control" placeholder="2023">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Email</label>
+              <input id="admUserEmail" type="email" class="form-control" placeholder="email@gmail.com">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Status Akun *</label>
+              <select id="admUserStatus" class="form-select">
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold" id="admUserPassLabel">Password *</label>
+              <input id="admUserPassword" type="text" class="form-control" placeholder="Isi password (kosongkan saat edit jika tidak diubah)">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4" style="background:#003366;">Simpan Akun</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <a href="javascript:void(0)" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -653,39 +1352,11 @@
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
-  <!-- Main JS File -->
+  <!-- Main & App JS Files -->
   <script src="assets/js/main.js"></script>
-  <script>
-    const navLinks = document.querySelectorAll('#navmenu a');
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', function (event) {
-        // Untuk link yang bukan internal (#), biarkan tetap jalan tanpa ganti title
-        const href = this.getAttribute('href');
-        if (href && href.startsWith('http')) {
-          return;
-        }
-
-        const text = this.textContent.trim();
-        if (text) {
-          document.title = `${text} | PMII Rayon An Nabah`;
-        }
-      });
-    });
-  </script>
-  <script>
-    // Saat halaman pertama kali dibuka, hapus hash (kalau ada)
-    if (window.location.hash) {
-      window.location.hash = '';
-    }
-
-    // Saat user mengubah hash di address bar, hapus lagi
-    window.addEventListener('hashchange', function () {
-      window.location.hash = '';
-    });
-  </script>
-
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/alumni-seed.js"></script>
+  <script src="assets/js/cms-app.js"></script>
 
 </body>
-
 </html>
